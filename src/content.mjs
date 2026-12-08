@@ -105,6 +105,13 @@ export const projects = {
     { id: "polytopia-trainer", name: "Polytopia Trainer", url: "https://polytopia-trainer.marcinmoskala.com", image: "/static/img/projects/polytopia-trainer.jpg", meta: t("free, in the browser", "za darmo, w przeglądarce"),
       desc: t("Levels that train the tactics of the strategy game The Battle of Polytopia. An unofficial fan project, published with the permission of Midjiwan AB.",
               "Poziomy, które ćwiczą taktykę gry strategicznej The Battle of Polytopia. Nieoficjalny projekt fanowski, opublikowany za zgodą Midjiwan AB.") },
+    { id: "kids-games", name: t("Games for kids", "Gry dla dzieci"), image: "/static/img/projects/kids-games.jpg", meta: t("free, for ages 2–7", "za darmo, dla dzieci 2–7 lat"),
+      desc: t("Games I make for young children, with no ads and no time pressure. Bystrzak (ages 2–7, Polish and English) teaches animals, colours, numbers, letters, writing and arithmetic; a little star says what to find, so no reading is needed. Kto zajrzał? (“Who peeked?”, ages 2–6) is about how we know what we know: the child decides which animal to believe about what is in the chest. Szachowy Ogród (“Chess Garden”, ages 3–4) introduces the chess pieces and their moves step by step, up to a first check.",
+              "Gry, które robię dla małych dzieci, bez reklam i presji czasu. Bystrzak (2–7 lat, po polsku i po angielsku) uczy zwierzątek, kolorów, liczb, liter, pisania i liczenia; gwiazdka mówi, czego szukać, więc nie trzeba umieć czytać. Kto zajrzał? (2–6 lat) jest o tym, skąd wiemy to, co wiemy: dziecko decyduje, któremu zwierzątku uwierzyć, co jest w skrzyni. Szachowy Ogród (3–4 lata) krok po kroku poznaje z bierkami i ich ruchami, aż po pierwszy szach."),
+      links: [
+        { name: "Bystrzak", url: "https://marcinmoskala.com/bystrzak/" },
+        { name: "Kto zajrzał?", url: "https://marcinmoskala.com/kto-zajrzal/" },
+      ] },
     { id: "cheat-sheets", name: "Kotlin Cheat Sheets", url: "https://cheat-sheet.kt.academy", image: "/static/img/projects/cheatsheets.jpg", meta: t("free PDFs", "darmowe PDF-y"),
       desc: t("One-page references for Kotlin Coroutines, Flow and Jetpack Compose.", "Jednostronicowe ściągawki z Kotlin Coroutines, Flow i Jetpack Compose."),
       links: [
