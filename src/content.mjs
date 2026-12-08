@@ -53,8 +53,10 @@ export const about = {
   ),
 };
 
-// Projects page: big cards first, then smaller books and code.
-// A card has either an image or a fan of book covers; links are optional extra links under the text.
+// Projects page: more important cards first; the page shows two cards per row, so neighbours
+// (1–2, 3–4, …) are paired to have descriptions of similar length.
+// A card has an image, a fan of book covers or overlapping game screenshots (shots, each a link);
+// links are optional extra links under the text.
 export const projects = {
   featured: [
     { id: "kt-academy", name: "kt.academy", url: "https://kt.academy", image: "/static/img/projects/ktacademy.jpg", meta: t("since 2017", "od 2017"),
@@ -90,6 +92,9 @@ export const projects = {
         { name: t("2nd edition: Python (2023)", "Edycja 2: Python (2023)"), url: "https://kt.academy/podajdalej2" },
         { name: t("Ukrainian edition: Python з нуля (2024)", "Edycja ukraińska: Python з нуля (2024)"), url: "https://kt.academy/pl/article/podaj-dalej-ua" },
       ] },
+    { id: "open-source", name: "Open source", url: "https://github.com/MarcinMoskala", image: "/static/img/projects/github.jpg", meta: "GitHub",
+      desc: t("Libraries from the days when Kotlin was arriving on Android, such as [ArcSeekBar](https://github.com/MarcinMoskala/ArcSeekBar), [ActivityStarter](https://github.com/MarcinMoskala/ActivityStarter) and [PreferenceHolder](https://github.com/MarcinMoskala/PreferenceHolder); [KtAcademyPortal](https://github.com/MarcinMoskala/KtAcademyPortal), one of the first Kotlin Multiplatform showcase apps; [Kotlin Coroutines Recipes](https://github.com/MarcinMoskala/kotlin-coroutines-recipes); and contributions to the JetBrains [KotlinConf app](https://github.com/JetBrains/kotlinconf-app).",
+              "Biblioteki z czasów, gdy Kotlin wchodził na Androida, m.in. [ArcSeekBar](https://github.com/MarcinMoskala/ArcSeekBar), [ActivityStarter](https://github.com/MarcinMoskala/ActivityStarter) i [PreferenceHolder](https://github.com/MarcinMoskala/PreferenceHolder); [KtAcademyPortal](https://github.com/MarcinMoskala/KtAcademyPortal), jedna z pierwszych pokazowych aplikacji Kotlin Multiplatform; [Kotlin Coroutines Recipes](https://github.com/MarcinMoskala/kotlin-coroutines-recipes) oraz kontrybucje do [aplikacji KotlinConf](https://github.com/JetBrains/kotlinconf-app) od JetBrains.") },
     { id: "games", name: t("Kotlin games", "Gry Kotlinowe"), url: "https://game.kt.academy/?game=coroutines", image: "/static/img/games/coroutines.jpg", meta: t("free, in the browser", "za darmo, w przeglądarce"),
       desc: t("Short games that train you to read Kotlin: guess what the code will do before it runs, or find the bug hidden in it.",
               "Krótkie gry, które uczą czytać kod w Kotlinie: zgadnij, co zrobi kod, zanim się wykona, albo znajdź ukryty w nim błąd."),
@@ -102,16 +107,17 @@ export const projects = {
         { name: "Coroutines Bug Hunter", url: "https://game.kt.academy/?game=coroutines-bug-hunter" },
         { name: "Compose Bug Hunter", url: "https://game.kt.academy/?game=compose-bug-hunter" },
       ] },
+    { id: "kids-games", name: t("Games for kids", "Gry dla dzieci"), meta: t("free, in the browser", "za darmo, w przeglądarce"),
+      desc: t("Calm games for young children, with no ads: Bystrzak teaches numbers, letters and words, Kto zajrzał? whom to believe, and Szachowy Ogród the first steps in chess.",
+              "Spokojne gry dla małych dzieci, bez reklam: Bystrzak uczy liczb, liter i słów, Kto zajrzał? tego, komu wierzyć, a Szachowy Ogród pierwszych kroków w szachach."),
+      shots: [
+        { name: "Bystrzak", url: "https://marcinmoskala.com/bystrzak/", image: "/static/img/projects/games/bystrzak.jpg" },
+        { name: "Kto zajrzał?", url: "https://marcinmoskala.com/kto-zajrzal/", image: "/static/img/projects/games/kto-zajrzal.jpg" },
+        { name: "Szachowy Ogród", url: "https://marcinmoskala.com/szachowy-ogrod/", image: "/static/img/projects/games/szachowy-ogrod.jpg" },
+      ] },
     { id: "polytopia-trainer", name: "Polytopia Trainer", url: "https://polytopia-trainer.marcinmoskala.com", image: "/static/img/projects/polytopia-trainer.jpg", meta: t("free, in the browser", "za darmo, w przeglądarce"),
       desc: t("Levels that train the tactics of the strategy game The Battle of Polytopia. An unofficial fan project, published with the permission of Midjiwan AB.",
               "Poziomy, które ćwiczą taktykę gry strategicznej The Battle of Polytopia. Nieoficjalny projekt fanowski, opublikowany za zgodą Midjiwan AB.") },
-    { id: "kids-games", name: t("Games for kids", "Gry dla dzieci"), image: "/static/img/projects/kids-games.jpg", meta: t("free, for ages 2–7", "za darmo, dla dzieci 2–7 lat"),
-      desc: t("Games I make for young children, with no ads and no time pressure. Bystrzak (ages 2–7, Polish and English) teaches animals, colours, numbers, letters, writing and arithmetic; a little star says what to find, so no reading is needed. Kto zajrzał? (“Who peeked?”, ages 2–6) is about how we know what we know: the child decides which animal to believe about what is in the chest. Szachowy Ogród (“Chess Garden”, ages 3–4) introduces the chess pieces and their moves step by step, up to a first check.",
-              "Gry, które robię dla małych dzieci, bez reklam i presji czasu. Bystrzak (2–7 lat, po polsku i po angielsku) uczy zwierzątek, kolorów, liczb, liter, pisania i liczenia; gwiazdka mówi, czego szukać, więc nie trzeba umieć czytać. Kto zajrzał? (2–6 lat) jest o tym, skąd wiemy to, co wiemy: dziecko decyduje, któremu zwierzątku uwierzyć, co jest w skrzyni. Szachowy Ogród (3–4 lata) krok po kroku poznaje z bierkami i ich ruchami, aż po pierwszy szach."),
-      links: [
-        { name: "Bystrzak", url: "https://marcinmoskala.com/bystrzak/" },
-        { name: "Kto zajrzał?", url: "https://marcinmoskala.com/kto-zajrzal/" },
-      ] },
     { id: "cheat-sheets", name: "Kotlin Cheat Sheets", url: "https://cheat-sheet.kt.academy", image: "/static/img/projects/cheatsheets.jpg", meta: t("free PDFs", "darmowe PDF-y"),
       desc: t("One-page references for Kotlin Coroutines, Flow and Jetpack Compose.", "Jednostronicowe ściągawki z Kotlin Coroutines, Flow i Jetpack Compose."),
       links: [
@@ -124,9 +130,6 @@ export const projects = {
     { id: "android-development-with-kotlin", name: "Android Development with Kotlin", url: "https://www.oreilly.com/library/view/-/9781787123687/", fan: ["awdk"], meta: "2017 · Packt",
       desc: t("My first book, written with Igor Wojda when Kotlin was just arriving on Android.",
               "Moja pierwsza książka, napisana z Igorem Wojdą, gdy Kotlin dopiero wchodził na Androida.") },
-    { id: "open-source", name: "Open source", url: "https://github.com/MarcinMoskala", image: "/static/img/projects/github.jpg", meta: "GitHub",
-      desc: t("Libraries from the days when Kotlin was arriving on Android, such as [ArcSeekBar](https://github.com/MarcinMoskala/ArcSeekBar), [ActivityStarter](https://github.com/MarcinMoskala/ActivityStarter) and [PreferenceHolder](https://github.com/MarcinMoskala/PreferenceHolder); [KtAcademyPortal](https://github.com/MarcinMoskala/KtAcademyPortal), one of the first Kotlin Multiplatform showcase apps; [Kotlin Coroutines Recipes](https://github.com/MarcinMoskala/kotlin-coroutines-recipes); and contributions to the JetBrains [KotlinConf app](https://github.com/JetBrains/kotlinconf-app).",
-              "Biblioteki z czasów, gdy Kotlin wchodził na Androida, m.in. [ArcSeekBar](https://github.com/MarcinMoskala/ArcSeekBar), [ActivityStarter](https://github.com/MarcinMoskala/ActivityStarter) i [PreferenceHolder](https://github.com/MarcinMoskala/PreferenceHolder); [KtAcademyPortal](https://github.com/MarcinMoskala/KtAcademyPortal), jedna z pierwszych pokazowych aplikacji Kotlin Multiplatform; [Kotlin Coroutines Recipes](https://github.com/MarcinMoskala/kotlin-coroutines-recipes) oraz kontrybucje do [aplikacji KotlinConf](https://github.com/JetBrains/kotlinconf-app) od JetBrains.") },
   ],
 };
 

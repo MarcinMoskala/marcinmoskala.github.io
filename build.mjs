@@ -77,15 +77,26 @@ function fan(keys) {
   }).join("")}</div>`;
 }
 
+// Overlapping screenshots, each a link; the first one is in front.
+function shots(list, lang) {
+  return `<div class="shots">${list.map((s, i) => {
+    const name = L(s.name, lang);
+    return `<a href="${esc(s.url)}" style="z-index:${list.length - i}" title="${esc(name)}"><img src="${s.image}" alt="${esc(name)}" width="640" height="400" loading="lazy"></a>`;
+  }).join("")}</div>`;
+}
+
 function card(p, lang) {
   const name = esc(L(p.name, lang));
   const media = p.fan
     ? fan(p.fan)
+    : p.shots
+      ? shots(p.shots, lang)
     : p.url
       ? `<a class="shot" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" width="800" height="500" loading="lazy"></a>`
       : `<div class="shot"><img src="${p.image}" alt="" width="800" height="500" loading="lazy"></div>`;
   const links = [
     ...(p.bookLinks ? p.fan.map((k) => ({ name: books[k].name, url: books[k].url, lang: books[k].lang })) : []),
+    ...(p.shots || []).map((s) => ({ name: L(s.name, lang), url: s.url })),
     ...(p.links || []).map((x) => ({ name: L(x.name, lang), url: x.url })),
   ];
   return `
