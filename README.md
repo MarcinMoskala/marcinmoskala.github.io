@@ -47,6 +47,13 @@ Decisions Marcin has made about the site. Follow them, and add new ones here as 
   They are for search and for one place that presents each game: links to the browser version
   and to the Android and iOS stores, the idea of the game, and screenshots. Data is `games` in
   `src/content.mjs`; screenshots are `static/img/games/<slug>/{pl,en}-N.jpg`.
+- **Instant appeal.** The first screen of a game page must make a parent think “this is a game
+  for my child”: title, one-line tagline and buttons, then straight away a large coloured stage
+  (`.stage`) with real screenshots, wider than the text. The list cards use the same stage in
+  small. Each game has a `theme` (two gradient colours matching its screenshots); landscape games
+  set `landscape: true`; screenshots are shot at phone proportions, with no empty screen below.
+- **Videos (later).** Set `video` (mp4 URL) and optionally `poster` on a game in
+  `src/content.mjs`; the page shows it right under the stage.
 - Links on the Projects page (the kids' games shots and Polytopia Trainer) point to these pages,
   not straight to the games.
 - A store link that is `null` shows “soon”. When an app goes live in a store, put its URL in

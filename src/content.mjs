@@ -56,7 +56,7 @@ export const about = {
 // Game pages: /games/ (list) and /games/<slug>/. `stores` links are null until the app is published
 // there (the page then says "soon"). `web` is the playable browser version.
 export const games = [
-  { slug: "bystrzak", name: "Bystrzak", lang: "pl", cover: "/static/img/projects/games/bystrzak.jpg", shots: 4,
+  { slug: "bystrzak", theme: ["#4b34b8", "#241a5c"], name: "Bystrzak", lang: "pl", cover: "/static/img/projects/games/bystrzak.jpg", shots: 4,
     ages: t("ages 2–7", "2–7 lat"),
     title: t("Bystrzak: learning game for kids (numbers, letters, animals)", "Bystrzak: gra edukacyjna dla dzieci (liczby, litery, zwierzątka)"),
     tagline: t("A calm learning game for children aged 2–7: numbers, letters, animals and first words.",
@@ -87,7 +87,7 @@ export const games = [
     shotAlts: t(["Choosing a challenge", "Meeting a new thing", "A question with tiles to tap", "Writing a word"],
                 ["Wybór wyzwania", "Poznawanie nowej rzeczy", "Pytanie z kaflami do dotknięcia", "Pisanie słowa"]) },
 
-  { slug: "kto-zajrzal", name: t("Who Peeked?", "Kto zajrzał?"), altName: t("Kto zajrzał?", "Who Peeked?"), cover: "/static/img/projects/games/kto-zajrzal.jpg", shots: 4,
+  { slug: "kto-zajrzal", landscape: true, theme: ["#9fd6ff", "#7cc47a"], name: t("Who Peeked?", "Kto zajrzał?"), altName: t("Kto zajrzał?", "Who Peeked?"), cover: "/static/img/projects/games/kto-zajrzal.jpg", shots: 4,
     ages: t("ages 2–7", "2–7 lat"),
     title: t("Who Peeked?: logic and critical thinking game for kids", "Kto zajrzał?: gra logiczna o myśleniu krytycznym dla dzieci"),
     tagline: t("A game for children aged 2–7 about how we know what we know: whom should you believe?",
@@ -122,7 +122,7 @@ export const games = [
     shotAlts: t(["Whom do you believe?", "Peeking into the chest", "A swap puzzle", "A night scene"],
                 ["Komu uwierzyć?", "Zaglądanie do skrzyni", "Zagadka z podmianką", "Scena nocna"]) },
 
-  { slug: "szachowy-ogrod", name: t("Chess Garden", "Szachowy Ogród"), altName: t("Szachowy Ogród", "Chess Garden"), cover: "/static/img/projects/games/szachowy-ogrod.jpg", shots: 3,
+  { slug: "szachowy-ogrod", shotSize: [480, 848], theme: ["#e9efd8", "#9db98b"], name: t("Chess Garden", "Szachowy Ogród"), altName: t("Szachowy Ogród", "Chess Garden"), cover: "/static/img/projects/games/szachowy-ogrod.jpg", shots: 3,
     ages: t("ages 3–4", "3–4 lata"),
     title: t("Chess Garden: first chess game for small kids", "Szachowy Ogród: pierwsza gra w szachy dla małych dzieci"),
     tagline: t("A first chess game for children aged 3–4, made for a parent and a child to play together.",
@@ -157,7 +157,7 @@ export const games = [
     shotAlts: t(["Start screen with the first chapter", "Meeting the rook", "Where is the rook?"],
                 ["Ekran startowy z pierwszym rozdziałem", "Poznajemy wieżę", "Gdzie jest wieża?"]) },
 
-  { slug: "polytopia-trainer", name: "Polytopia Trainer", lang: "en", cover: "/static/img/projects/polytopia-trainer.jpg", shots: 4,
+  { slug: "polytopia-trainer", theme: ["#1c2a55", "#080c1c"], name: "Polytopia Trainer", lang: "en", cover: "/static/img/projects/polytopia-trainer.jpg", shots: 4,
     ages: t("free fan project", "darmowy projekt fanowski"),
     title: t("Polytopia Trainer: puzzles that make you better at The Battle of Polytopia", "Polytopia Trainer: zagadki, które uczą grać w The Battle of Polytopia"),
     tagline: t("Short puzzles that train the tactics of the strategy game The Battle of Polytopia.",

@@ -195,8 +195,29 @@ a.btn.primary:hover { color: var(--bg); filter: brightness(1.1); }
 .btn.off { color: var(--muted); border-style: dashed; }
 .btn small { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .game h2 { margin-top: 40px; }
-.phones { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
-.phones img { flex: 0 0 auto; width: 200px; height: auto; border-radius: 18px; outline: 1px solid var(--rule); scroll-snap-align: start; }
+.stage { display: flex; justify-content: center; align-items: flex-start; gap: 16px; height: 500px; padding: 36px 24px 0; margin-top: 28px;
+  overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, var(--c1), var(--c2)); }
+.stage img { flex: none; width: 214px; height: auto; border-radius: 28px; box-shadow: 0 18px 40px rgb(0 0 0 / .3); }
+.stage img:nth-child(even) { margin-top: -22px; }
+.stage img:nth-child(odd) { margin-top: 22px; }
+@media (min-width: 1000px) { .stage.wide { margin-inline: -140px; } }
+@media (max-width: 760px) {
+  .stage.wide { justify-content: flex-start; overflow-x: auto; height: 420px; padding: 28px 20px 0; scroll-snap-type: x proximity; }
+  .stage.wide img { width: 176px; scroll-snap-align: center; }
+}
+.stage.small { flex: none; height: 300px; padding: 22px 12px 0; gap: 8px; margin: 0 0 14px; border-radius: 10px; display: flex; }
+.stage.small img { width: 31%; border-radius: 12px; box-shadow: 0 8px 18px rgb(0 0 0 / .28); transition: transform .25s; }
+.stage.small img:nth-child(even) { margin-top: -10px; }
+.stage.small img:nth-child(odd) { margin-top: 10px; }
+.stage.small:hover img { transform: translateY(-6px); }
+.stage.land { display: grid; grid-template-columns: 1fr 1fr; height: auto; padding: 32px; gap: 20px; align-items: center; }
+.stage.land img { width: 100%; margin: 0 !important; border-radius: 16px; }
+.stage.land img:nth-child(even) { transform: translateY(14px); }
+@media (max-width: 760px) { .stage.wide.land { display: flex; height: auto; padding: 24px 20px; }
+  .stage.wide.land img { width: 300px; } }
+.stage.small.land { display: flex; height: 300px; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; }
+.stage.small.land img { width: 88%; margin: 0 !important; border-radius: 10px; }
+.stage.small.land:hover img { transform: none; }
+.trailer { display: block; width: 100%; margin-top: 20px; border-radius: 12px; background: #000; }
 .more { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--mono); font-size: var(--fs-small); }
 .more a { text-decoration: none; }
-@media (max-width: 640px) { .phones img { width: 160px; } }

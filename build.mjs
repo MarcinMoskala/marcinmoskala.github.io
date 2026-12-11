@@ -228,6 +228,9 @@ const gameName = (g, lang) => L(g.name, lang);
 const nameLang = (g, lang) => (typeof g.lang === "string" && g.lang !== lang ? ` lang="${g.lang}"` : "");
 const shotSrc = (g, lang, i) => `/static/img/games/${g.slug}/${lang}-${i}.jpg`;
 
+const imgSize = (g) => { const [w, h] = g.landscape ? [1100, 506] : g.shotSize || [480, 1043]; return `width="${w}" height="${h}"`; };
+const stageStyle = (g) => `--c1:${g.theme[0]};--c2:${g.theme[1]}`;
+
 function storeButtons(g, lang) {
   const s = strings[lang].games;
   const btn = (label, url, primary) => url
@@ -240,7 +243,7 @@ function gamesPage(lang) {
   const s = strings[lang], gs = s.games;
   const items = games.map((g) => `
         <article class="card" id="${g.slug}">
-          <a class="shot" href="/games/${g.slug}/" tabindex="-1" aria-hidden="true"><img src="${g.cover}" alt="" width="640" height="400" loading="lazy"></a>
+          <a class="stage small${g.landscape ? " land" : ""}" href="/games/${g.slug}/" tabindex="-1" aria-hidden="true" style="${stageStyle(g)}">${(g.landscape ? [1, 2] : [1, 2, 3]).map((i) => `<img src="${shotSrc(g, lang, i)}" alt="" ${imgSize(g)} loading="lazy">`).join("")}</a>
           <h3><a href="/games/${g.slug}/"${nameLang(g, lang)}>${esc(gameName(g, lang))}</a></h3>
           <p class="meta">${esc(L(g.ages, lang))}</p>
           <p class="desc">${esc(L(g.summary, lang))}</p>
@@ -259,20 +262,21 @@ function gamePage(g, lang) {
   const s = strings[lang], gs = s.games;
   const name = gameName(g, lang), alt = g.altName ? L(g.altName, lang) : null;
   const shotsHtml = Array.from({ length: g.shots }, (_, i) =>
-    `<img src="${shotSrc(g, lang, i + 1)}" alt="${esc(L(g.shotAlts, lang)[i])}" width="480" height="1043" loading="lazy">`).join("");
+    `<img src="${shotSrc(g, lang, i + 1)}" alt="${esc(L(g.shotAlts, lang)[i])}" ${imgSize(g)}${i < 3 ? ` fetchpriority="high"` : ` loading="lazy"`}>`).join("");
+  // Optional video (g.video: URL of an mp4), shown right under the screenshots.
+  const videoHtml = g.video ? `\n      <video class="trailer" controls preload="metadata" playsinline${g.poster ? ` poster="${g.poster}"` : ""} src="${esc(g.video)}"></video>` : "";
   const others = games.filter((x) => x !== g).map((x) => `<a href="/games/${x.slug}/"${nameLang(x, lang)}>${esc(gameName(x, lang))}</a>`).join("");
   const body = `
       <p class="crumb"><a href="/games/">${esc(gs.back)}</a></p>
       <h1${nameLang(g, lang)}>${esc(name)}</h1>
       <p class="subtitle">${esc(L(g.tagline, lang))}</p>
       ${storeButtons(g, lang)}
+      <div class="stage wide${g.landscape ? " land" : ""}" style="${stageStyle(g)}">${shotsHtml}</div>${videoHtml}
       <div class="prose game">
         ${L(g.idea, lang).map((p) => `<p>${p}</p>`).join("\n        ")}
         <h2>${esc(L(g.insideTitle, lang))}</h2>
         <ul>${L(g.inside, lang).map((x) => `<li>${x}</li>`).join("")}</ul>
       </div>
-      <h2>${esc(gs.screens)}</h2>
-      <div class="phones">${shotsHtml}</div>
       <div class="prose game">
         <h2>${lang === "pl" ? "Warto wiedzieć" : "Good to know"}</h2>
         <ul>${L(g.facts, lang).map((x) => `<li>${x}</li>`).join("")}</ul>
