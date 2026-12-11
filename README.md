@@ -54,6 +54,7 @@ Decisions Marcin has made about the site. Follow them, and add new ones here as 
   set `landscape: true`; screenshots are shot at phone proportions, with no empty screen below.
 - **Videos (later).** Set `video` (mp4 URL) and optionally `poster` on a game in
   `src/content.mjs`; the page shows it right under the stage.
+- Polytopia Trainer's page shows its promo video (vertical, "Two Knights"); files live in `static/video/games/<slug>/`.
 - Links on the Projects page (the kids' games shots and Polytopia Trainer) point to these pages,
   not straight to the games.
 - A store link that is `null` shows “soon”. When an app goes live in a store, put its URL in
