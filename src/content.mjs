@@ -211,6 +211,7 @@ export const projects = {
               "Zorganizowane, prowadzone na żywo kursy kohortowe, które przez kilka tygodni dogłębnie uczą jednego tematu, z cotygodniowymi sesjami Q&A."),
       links: [
         { name: "Coroutines Mastery", url: "https://coroutinesmastery.com/?utm_source=ktwebsite&utm_medium=main_button" },
+        { name: "Kotlin Mastery", url: "https://kt.academy/kotlin-mastery" },
         { name: "Advanced Compose", url: "https://advancedcompose.com/?utm_source=ktwebsite&utm_medium=main_button" },
         { name: "Polished Compose", url: "https://www.polishedcompose.com/?utm_source=ktwebsite&utm_medium=main_button" },
       ] },
