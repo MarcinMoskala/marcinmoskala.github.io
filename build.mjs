@@ -3,12 +3,12 @@
 // Polish  -> _pl/ (published to the marcinmoskala.pl repository by scripts/publish-pl.sh).
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { site, books, shelf, about, projects, offeredTalks } from "./src/content.mjs";
+import { site, books, shelf, about, projects, games, offeredTalks } from "./src/content.mjs";
 import { strings, confText } from "./src/strings.mjs";
 
 const talks = JSON.parse(readFileSync("src/talks.json", "utf8"));
 const OUT = { en: ".", pl: "_pl" };
-const PAGES = ["/", "/projects/", "/talks/", "/conf/"];
+const PAGES = ["/", "/projects/", "/games/", ...games.map((g) => `/games/${g.slug}/`), "/talks/", "/conf/"];
 
 // ---------- helpers ----------
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -110,7 +110,7 @@ function card(p, lang) {
 }
 
 // ---------- layout ----------
-function layout({ lang, path, title, description, body, active, jsonLd, scripts = "", noindex = false }) {
+function layout({ lang, path, title, description, body, active, jsonLd, scripts = "", noindex = false, ogImage }) {
   const s = strings[lang];
   const other = s.otherLang;
   const url = site.domains[lang] + path;
@@ -135,9 +135,9 @@ function layout({ lang, path, title, description, body, active, jsonLd, scripts 
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description || s.metaDescription)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${site.domains[lang]}${site.portrait}">
+  <meta property="og:image" content="${site.domains[lang]}${ogImage || site.portrait}">
   <meta property="og:locale" content="${s.locale.replace("-", "_")}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="${ogImage ? "summary_large_image" : "summary"}">
   <meta name="twitter:site" content="@marcinmoskala">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,6 +223,75 @@ function projectsPage(lang) {
   return layout({ lang, path: "/projects/", title: s.titles.projects, body, active: "projects" });
 }
 
+// ---------- games ----------
+const gameName = (g, lang) => L(g.name, lang);
+const nameLang = (g, lang) => (typeof g.lang === "string" && g.lang !== lang ? ` lang="${g.lang}"` : "");
+const shotSrc = (g, lang, i) => `/static/img/games/${g.slug}/${lang}-${i}.jpg`;
+
+function storeButtons(g, lang) {
+  const s = strings[lang].games;
+  const btn = (label, url, primary) => url
+    ? `<a class="btn${primary ? " primary" : ""}" href="${esc(url)}">${esc(label)}</a>`
+    : `<span class="btn off">${esc(label)} <small>${esc(s.soon)}</small></span>`;
+  return `<p class="get">${btn(s.play, g.web, true)}${btn(s.appStore, g.ios)}${btn(s.googlePlay, g.android)}</p>`;
+}
+
+function gamesPage(lang) {
+  const s = strings[lang], gs = s.games;
+  const items = games.map((g) => `
+        <article class="card" id="${g.slug}">
+          <a class="shot" href="/games/${g.slug}/" tabindex="-1" aria-hidden="true"><img src="${g.cover}" alt="" width="640" height="400" loading="lazy"></a>
+          <h3><a href="/games/${g.slug}/"${nameLang(g, lang)}>${esc(gameName(g, lang))}</a></h3>
+          <p class="meta">${esc(L(g.ages, lang))}</p>
+          <p class="desc">${esc(L(g.summary, lang))}</p>
+        </article>`).join("");
+  const body = `
+      <h1>${esc(gs.title)}</h1>
+      <p class="subtitle">${esc(gs.subtitle)}</p>
+      <div class="cards">${items}
+      </div>`;
+  const jsonLd = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: games.map((g, i) => ({
+    "@type": "ListItem", position: i + 1, url: `${site.domains[lang]}/games/${g.slug}/`, name: gameName(g, lang) })) };
+  return layout({ lang, path: "/games/", title: gs.title, description: gs.meta, body, active: "projects", jsonLd });
+}
+
+function gamePage(g, lang) {
+  const s = strings[lang], gs = s.games;
+  const name = gameName(g, lang), alt = g.altName ? L(g.altName, lang) : null;
+  const shotsHtml = Array.from({ length: g.shots }, (_, i) =>
+    `<img src="${shotSrc(g, lang, i + 1)}" alt="${esc(L(g.shotAlts, lang)[i])}" width="480" height="1043" loading="lazy">`).join("");
+  const others = games.filter((x) => x !== g).map((x) => `<a href="/games/${x.slug}/"${nameLang(x, lang)}>${esc(gameName(x, lang))}</a>`).join("");
+  const body = `
+      <p class="crumb"><a href="/games/">${esc(gs.back)}</a></p>
+      <h1${nameLang(g, lang)}>${esc(name)}</h1>
+      <p class="subtitle">${esc(L(g.tagline, lang))}</p>
+      ${storeButtons(g, lang)}
+      <div class="prose game">
+        ${L(g.idea, lang).map((p) => `<p>${p}</p>`).join("\n        ")}
+        <h2>${esc(L(g.insideTitle, lang))}</h2>
+        <ul>${L(g.inside, lang).map((x) => `<li>${x}</li>`).join("")}</ul>
+      </div>
+      <h2>${esc(gs.screens)}</h2>
+      <div class="phones">${shotsHtml}</div>
+      <div class="prose game">
+        <h2>${lang === "pl" ? "Warto wiedzieć" : "Good to know"}</h2>
+        <ul>${L(g.facts, lang).map((x) => `<li>${x}</li>`).join("")}</ul>
+      </div>
+      ${storeButtons(g, lang)}
+      <h2>${esc(gs.more)}</h2>
+      <p class="more">${others}</p>`;
+  const stores = [g.ios && "iOS", g.android && "Android"].filter(Boolean);
+  const jsonLd = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: alt ? `${name} (${alt})` : name,
+    applicationCategory: g.slug === "polytopia-trainer" ? "GameApplication" : "EducationalApplication",
+    operatingSystem: ["Web", ...stores].join(", "), url: site.domains[lang] + `/games/${g.slug}/`,
+    description: L(g.summary, lang), image: site.domains[lang] + g.cover, isAccessibleForFree: true,
+    inLanguage: g.slug === "polytopia-trainer" ? "en" : ["pl", "en"],
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    screenshot: Array.from({ length: g.shots }, (_, i) => site.domains[lang] + shotSrc(g, lang, i + 1)),
+    author: { "@type": "Person", name: site.name, url: site.domains[lang] + "/" } };
+  return layout({ lang, path: `/games/${g.slug}/`, title: L(g.title, lang), description: L(g.summary, lang), body, active: "projects", jsonLd, ogImage: g.cover });
+}
+
 function talksPage(lang) {
   const s = strings[lang];
   const counts = {};
@@ -292,6 +361,8 @@ for (const lang of ["en", "pl"]) {
   const out = OUT[lang];
   write(join(out, "index.html"), homePage(lang));
   write(join(out, "projects/index.html"), projectsPage(lang));
+  write(join(out, "games/index.html"), gamesPage(lang));
+  for (const g of games) write(join(out, `games/${g.slug}/index.html`), gamePage(g, lang));
   write(join(out, "talks/index.html"), talksPage(lang));
   write(join(out, "conf/index.html"), confPage(lang));
   write(join(out, "404.html"), notFoundPage(lang));

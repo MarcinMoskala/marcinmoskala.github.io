@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marcinmoskala.com/</loc></url>
   <url><loc>https://marcinmoskala.com/projects/</loc></url>
+  <url><loc>https://marcinmoskala.com/games/</loc></url>
+  <url><loc>https://marcinmoskala.com/games/bystrzak/</loc></url>
+  <url><loc>https://marcinmoskala.com/games/kto-zajrzal/</loc></url>
+  <url><loc>https://marcinmoskala.com/games/szachowy-ogrod/</loc></url>
+  <url><loc>https://marcinmoskala.com/games/polytopia-trainer/</loc></url>
   <url><loc>https://marcinmoskala.com/talks/</loc></url>
   <url><loc>https://marcinmoskala.com/conf/</loc></url>
 </urlset>

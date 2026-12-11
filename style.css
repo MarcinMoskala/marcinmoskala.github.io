@@ -181,3 +181,22 @@ footer a { color: var(--muted); }
 
 /* the hidden attribute must win over display rules such as .talks li { display: grid } */
 [hidden] { display: none !important; }
+
+/* games */
+.crumb { font-family: var(--mono); font-size: var(--fs-small); margin: 32px 0 -8px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--text); }
+.get { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
+.btn { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--rule);
+  font-family: var(--mono); font-size: var(--fs-small); color: var(--text); text-decoration: none; line-height: 1.4; }
+a.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+a.btn.primary:hover { color: var(--bg); filter: brightness(1.1); }
+.btn.off { color: var(--muted); border-style: dashed; }
+.btn small { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.game h2 { margin-top: 40px; }
+.phones { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; }
+.phones img { flex: 0 0 auto; width: 200px; height: auto; border-radius: 18px; outline: 1px solid var(--rule); scroll-snap-align: start; }
+.more { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--mono); font-size: var(--fs-small); }
+.more a { text-decoration: none; }
+@media (max-width: 640px) { .phones img { width: 160px; } }
