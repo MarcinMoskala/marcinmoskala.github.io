@@ -122,7 +122,7 @@ export const games = [
     shotAlts: t(["Whom do you believe?", "Peeking into the chest", "A swap puzzle", "A night scene"],
                 ["Komu uwierzyć?", "Zaglądanie do skrzyni", "Zagadka z podmianką", "Scena nocna"]) },
 
-  { slug: "szachowy-ogrod", shotSize: [480, 848], theme: ["#e9efd8", "#9db98b"], name: t("Chess Garden", "Szachowy Ogród"), altName: t("Szachowy Ogród", "Chess Garden"), cover: "/static/img/projects/games/szachowy-ogrod.jpg", shots: 3,
+  { slug: "szachowy-ogrod", shotSize: [480, 848], theme: ["#e9efd8", "#9db98b"], name: t("Chess Garden", "Szachowy Ogród"), altName: t("Szachowy Ogród", "Chess Garden"), cover: "/static/img/projects/games/szachowy-ogrod.jpg", shots: 4,
     ages: t("ages 3–4", "3–4 lata"),
     title: t("Chess Garden: first chess game for small kids", "Szachowy Ogród: pierwsza gra w szachy dla małych dzieci"),
     tagline: t("A first chess game for children aged 3–4, made for a parent and a child to play together.",
@@ -154,8 +154,8 @@ export const games = [
       [`Przyjazna lektorka mówi wszystko na głos, po polsku albo po angielsku. Bez czytania.`,
        `Każde dziecko ma własny ogród: profil z imieniem i ulubioną bierką oraz osobny postęp.`,
        `Bez reklam, zakupów, kont i limitu czasu. Działa bez internetu. Gra niczego nigdzie nie wysyła.`]),
-    shotAlts: t(["Start screen with the first chapter", "Meeting the rook", "Where is the rook?"],
-                ["Ekran startowy z pierwszym rozdziałem", "Poznajemy wieżę", "Gdzie jest wieża?"]) },
+    shotAlts: t(["The queen's trip: the dots show where she can go", "One color only: the bishop walks the diagonals to a flower", "Hopping through the meadow: the knight jumps to a flower", "Double attack: one jump of the knight attacks the king and the rook"],
+                ["Wyprawa hetmana: kropki pokazują, dokąd może iść", "Goniec chodzi po przekątnych do kwiatka", "Skoki przez łąkę: skoczek skacze do kwiatka", "Podwójny atak: jeden skok skoczka atakuje króla i wieżę"]) },
 
   { slug: "polytopia-trainer", theme: ["#1c2a55", "#080c1c"], name: "Polytopia Trainer", lang: "en", cover: "/static/img/projects/polytopia-trainer.jpg", shots: 4,
     ages: t("free fan project", "darmowy projekt fanowski"),

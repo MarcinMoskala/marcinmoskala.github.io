@@ -58,6 +58,7 @@ Decisions Marcin has made about the site. Follow them, and add new ones here as 
   not straight to the games.
 - A store link that is `null` shows “soon”. When an app goes live in a store, put its URL in
   `ios` / `android` of that game. Never link a store page that is not live yet.
+- **Screenshots show play, not menus.** Pick screens that show the main activity (for Szachowy Ogród the learning of moves in later chapters: queen, bishop, knight, double attack), not the start screen or name-learning.
 - The web versions at `marcinmoskala.com/<game>/` stay as they are (see Games for kids).
 
 ### Publishing
