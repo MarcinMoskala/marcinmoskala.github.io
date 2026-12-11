@@ -158,7 +158,7 @@ export const games = [
                 ["Wyprawa hetmana: kropki pokazują, dokąd może iść", "Goniec chodzi po przekątnych do kwiatka", "Skoki przez łąkę: skoczek skacze do kwiatka", "Podwójny atak: jeden skok skoczka atakuje króla i wieżę"]) },
 
   { slug: "polytopia-trainer", theme: ["#1c2a55", "#080c1c"], name: "Polytopia Trainer", lang: "en", cover: "/static/img/projects/polytopia-trainer.jpg", shots: 4,
-    video: "/static/video/games/polytopia-trainer/two-knights.mp4", poster: "/static/video/games/polytopia-trainer/two-knights.jpg",
+    video: "/static/video/games/polytopia-trainer/two-knights-zoom.mp4", poster: "/static/video/games/polytopia-trainer/two-knights-zoom.jpg",
     ages: t("free fan project", "darmowy projekt fanowski"),
     title: t("Polytopia Trainer: puzzles that make you better at The Battle of Polytopia", "Polytopia Trainer: zagadki, które uczą grać w The Battle of Polytopia"),
     tagline: t("Short puzzles that train the tactics of the strategy game The Battle of Polytopia.",
