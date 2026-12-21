@@ -221,3 +221,7 @@ a.btn.primary:hover { color: var(--bg); filter: brightness(1.1); }
 .trailer { display: block; width: 100%; max-width: 360px; max-height: 80vh; margin: 20px auto 0; border-radius: 12px; background: #000; }
 .more { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--mono); font-size: var(--fs-small); }
 .more a { text-decoration: none; }
+
+/* blog articles */
+.prose.article p { line-height: 1.7; }
+.subtitle time { font-style: normal; }

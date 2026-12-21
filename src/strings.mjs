@@ -2,9 +2,10 @@
 export const strings = {
   en: {
     lang: "en", locale: "en-US", otherLang: "pl", otherLabel: "Polski",
-    nav: { about: "about", projects: "projects", talks: "talks" },
+    nav: { about: "about", projects: "projects", talks: "talks", blog: "blog" },
+    blogBack: "← Blog",
     metaDescription: "Marcin Moskała is a software architect, teacher and author of popular books, including Effective Kotlin and Kotlin Coroutines: Deep Dive.",
-    titles: { games: "Games", projects: "Projects", talks: "Talks", conf: "For conference organizers", notFound: "Page not found" },
+    titles: { games: "Games", projects: "Projects", talks: "Talks", blog: "Blog", conf: "For conference organizers", notFound: "Page not found" },
     jobTitle: "Software architect, teacher and author",
     books: "Books",
     recentTalks: "Recent talks",
@@ -24,9 +25,10 @@ export const strings = {
   },
   pl: {
     lang: "pl", locale: "pl-PL", otherLang: "en", otherLabel: "English",
-    nav: { about: "o mnie", projects: "projekty", talks: "wystąpienia" },
+    nav: { about: "o mnie", projects: "projekty", talks: "wystąpienia", blog: "blog" },
+    blogBack: "← Blog",
     metaDescription: "Marcin Moskała – architekt oprogramowania, nauczyciel i autor popularnych książek, m.in. Effective Kotlin i Python od podstaw.",
-    titles: { games: "Gry", projects: "Projekty", talks: "Wystąpienia", conf: "Dla organizatorów konferencji", notFound: "Nie ma takiej strony" },
+    titles: { games: "Gry", projects: "Projekty", talks: "Wystąpienia", blog: "Blog", conf: "Dla organizatorów konferencji", notFound: "Nie ma takiej strony" },
     jobTitle: "Architekt oprogramowania, nauczyciel i autor",
     books: "Książki",
     recentTalks: "Ostatnie wystąpienia",

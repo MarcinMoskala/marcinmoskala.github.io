@@ -3,12 +3,39 @@
 // Polish  -> _pl/ (published to the marcinmoskala.pl repository by scripts/publish-pl.sh).
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { readdirSync } from "node:fs";
 import { site, books, shelf, about, projects, games, offeredTalks } from "./src/content.mjs";
 import { strings, confText } from "./src/strings.mjs";
 
 const talks = JSON.parse(readFileSync("src/talks.json", "utf8"));
 const OUT = { en: ".", pl: "_pl" };
-const PAGES = ["/", "/projects/", "/games/", ...games.map((g) => `/games/${g.slug}/`), "/talks/", "/conf/"];
+
+// ---------- articles (articles/*.md: front matter + Markdown) ----------
+function inline(text) {
+  return esc(text)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+function markdown(src) {
+  return src.trim().split(/\n{2,}/).map((b) => {
+    const h = b.match(/^(#{2,3}) (.+)$/);
+    if (h) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+    if (/^- /m.test(b)) return `<ul>${b.split("\n").map((l) => `<li>${inline(l.replace(/^- /, ""))}</li>`).join("")}</ul>`;
+    return `<p>${inline(b.replace(/\n/g, " "))}</p>`;
+  }).join("\n        ");
+}
+const articles = existsSync("articles")
+  ? readdirSync("articles").filter((f) => f.endsWith(".md")).map((f) => {
+      const m = readFileSync(join("articles", f), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+      if (!m) throw new Error(`Article ${f} has no front matter`);
+      const meta = Object.fromEntries(m[1].split("\n").map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]));
+      for (const k of ["title", "date", "lang", "description"]) if (!meta[k]) throw new Error(`Article ${f}: missing ${k}`);
+      return { ...meta, slug: f.replace(/\.md$/, ""), body: m[2] };
+    }).sort((a, b) => b.date.localeCompare(a.date))
+  : [];
+const articlesIn = (lang) => articles.filter((a) => a.lang === lang);
+const PAGES = (lang) => ["/", "/projects/", "/games/", ...games.map((g) => `/games/${g.slug}/`), "/talks/", ...(articlesIn(lang).length ? ["/blog/", ...articlesIn(lang).map((a) => `/blog/${a.slug}/`)] : []), "/conf/"];
 
 // ---------- helpers ----------
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -110,12 +137,12 @@ function card(p, lang) {
 }
 
 // ---------- layout ----------
-function layout({ lang, path, title, description, body, active, jsonLd, scripts = "", noindex = false, ogImage }) {
+function layout({ lang, path, altPath = path, title, description, body, active, jsonLd, scripts = "", noindex = false, ogImage, ogType }) {
   const s = strings[lang];
   const other = s.otherLang;
   const url = site.domains[lang] + path;
   const fullTitle = title ? `${title} — ${site.name}` : site.name;
-  const nav = ["about", "projects", "talks"].map((k) => {
+  const nav = ["about", "projects", "talks", ...(articlesIn(lang).length ? ["blog"] : [])].map((k) => {
     const href = k === "about" ? "/" : `/${k}/`;
     return `<a href="${href}"${active === k ? ` aria-current="page"` : ""}>${s.nav[k]}</a>`;
   }).join("");
@@ -129,9 +156,9 @@ function layout({ lang, path, title, description, body, active, jsonLd, scripts 
   <meta name="description" content="${esc(description || s.metaDescription)}">
   ${noindex ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${url}">
   <link rel="alternate" hreflang="${lang}" href="${url}">
-  <link rel="alternate" hreflang="${other}" href="${site.domains[other] + path}">
+  <link rel="alternate" hreflang="${other}" href="${site.domains[other] + altPath}">
   <link rel="alternate" hreflang="x-default" href="${site.domains.en + path}">`}
-  <meta property="og:type" content="${path === "/" ? "profile" : "website"}">
+  <meta property="og:type" content="${ogType || (path === "/" ? "profile" : "website")}">
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description || s.metaDescription)}">
   <meta property="og:url" content="${url}">
@@ -150,7 +177,7 @@ function layout({ lang, path, title, description, body, active, jsonLd, scripts 
   <div class="wrap">
     <header class="top">
       <a class="name" href="/">${site.name}</a>
-      <nav aria-label="${lang === "pl" ? "Główna" : "Main"}">${nav}<a class="lang" href="${site.domains[other] + path}" hreflang="${other}" lang="${other}">${s.otherLabel}</a></nav>
+      <nav aria-label="${lang === "pl" ? "Główna" : "Main"}">${nav}<a class="lang" href="${site.domains[other] + altPath}" hreflang="${other}" lang="${other}">${s.otherLabel}</a></nav>
     </header>
     <main id="main">
 ${body}
@@ -322,6 +349,36 @@ function talksPage(lang) {
     scripts: `<script src="/talks.js?v=${VERSION}"></script>` });
 }
 
+function blogPage(lang) {
+  const s = strings[lang];
+  const rows = articlesIn(lang).map((a) => `<li>
+      <time datetime="${a.date}">${esc(monthYear(a.date, s.locale))}</time>
+      <div><a href="/blog/${a.slug}/" class="title">${esc(a.title)}</a>
+        <div class="where">${esc(a.description)}</div></div>
+    </li>`).join("\n        ");
+  const body = `
+      <h1>${esc(s.titles.blog)}</h1>
+      <ol class="talks">
+        ${rows}
+      </ol>`;
+  return layout({ lang, path: "/blog/", altPath: "/", title: s.titles.blog, body, active: "blog" });
+}
+
+function articlePage(a, lang) {
+  const s = strings[lang];
+  const body = `
+      <p class="crumb"><a href="/blog/">${esc(s.blogBack)}</a></p>
+      <h1>${esc(a.title)}</h1>
+      <p class="subtitle"><time datetime="${a.date}">${esc(new Date(a.date + "T00:00:00Z").toLocaleDateString(s.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}</time></p>
+      <div class="prose article">
+        ${markdown(a.body)}
+      </div>`;
+  const jsonLd = { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.title, description: a.description,
+    datePublished: a.date, inLanguage: a.lang, url: site.domains[lang] + `/blog/${a.slug}/`,
+    author: { "@type": "Person", name: site.name, url: site.domains[lang] + "/" } };
+  return layout({ lang, path: `/blog/${a.slug}/`, altPath: "/", title: a.title, description: a.description, body, active: "blog", jsonLd, ogType: "article" });
+}
+
 function confPage(lang) {
   const s = strings[lang];
   const c = confText[lang];
@@ -368,11 +425,15 @@ for (const lang of ["en", "pl"]) {
   write(join(out, "games/index.html"), gamesPage(lang));
   for (const g of games) write(join(out, `games/${g.slug}/index.html`), gamePage(g, lang));
   write(join(out, "talks/index.html"), talksPage(lang));
+  if (articlesIn(lang).length) {
+    write(join(out, "blog/index.html"), blogPage(lang));
+    for (const a of articlesIn(lang)) write(join(out, `blog/${a.slug}/index.html`), articlePage(a, lang));
+  }
   write(join(out, "conf/index.html"), confPage(lang));
   write(join(out, "404.html"), notFoundPage(lang));
   write(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((p) => `  <url><loc>${site.domains[lang]}${p}</loc></url>`).join("\n")}
+${PAGES(lang).map((p) => `  <url><loc>${site.domains[lang]}${p}</loc></url>`).join("\n")}
 </urlset>
 `);
   write(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.domains[lang]}/sitemap.xml\n`);
@@ -388,7 +449,7 @@ ${PAGES.map((p) => `  <url><loc>${site.domains[lang]}${p}</loc></url>`).join("\n
 write("conf.html", redirectPage("/conf/"));
 write("skills.html", redirectPage("/"));
 write("delegates/index.html", redirectPage("https://kt.academy/article/ak-property-delegation"));
-write("blog/index.html", redirectPage("https://kt.academy/article"));
+if (!articlesIn("en").length) write("blog/index.html", redirectPage("https://kt.academy/article"));
 write("blog-pl/index.html", redirectPage("https://kt.academy/article"));
 
 console.log(`Built ${talks.length} talks, ${projects.featured.length} project cards → ./ (en) and ${OUT.pl}/ (pl)`);
