@@ -184,7 +184,6 @@ ${body}
     </main>
     <footer>
       <span>© ${new Date().getFullYear()} ${site.name}</span>
-      <a href="/conf/">${esc(s.titles.conf)}</a>
     </footer>
   </div>
   ${scripts}
@@ -209,7 +208,6 @@ function homePage(lang) {
         ${L(about.bio, lang).map((p) => `<p>${p}</p>`).join("\n        ")}
         <p class="contact">${fill(L(about.contact, lang))}</p>
         <p class="elsewhere">${site.social.map((x) => `<a href="${x.url}">${x.name}</a>`).join(" · ")}</p>
-        <p class="ctas"><a href="/conf/">${esc(s.forOrganizers)}</a></p>
       </div>
 
       <h2>${esc(s.books)}</h2>

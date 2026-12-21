@@ -74,6 +74,11 @@ Decisions Marcin has made about the site. Follow them, and add new ones here as 
 - Articles are written in the language of their content and follow the text conventions: single
   spaces, one paragraph per line, `kt.academy` spelled in lowercase.
 
+### Conference page (`/conf/`)
+
+- No links to “For conference organizers” / “Dla organizatorów konferencji” on the home page or in
+  the footer, on both sites. The page itself stays, at `/conf/`.
+
 ### Publishing
 
 - A finished change goes live: build, commit, push `master`, then run `scripts/publish-pl.sh`,
