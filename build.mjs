@@ -264,6 +264,19 @@ function storeButtons(g, lang) {
   return `<p class="get">${btn(s.play, g.web, true)}${btn(s.appStore, g.ios)}${btn(s.googlePlay, g.android)}</p>`;
 }
 
+// Links from posts and articles carry utm_source; the games record it, so pass it on to the game.
+const utmScript = `<script>
+(() => {
+  const utm = [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"));
+  if (!utm.length) return;
+  for (const a of document.querySelectorAll('.get a.primary, a[href^="/games/"]')) {
+    const url = new URL(a.href);
+    for (const [k, v] of utm) url.searchParams.set(k, v);
+    a.href = url.href;
+  }
+})();
+</script>`;
+
 function gamesPage(lang) {
   const s = strings[lang], gs = s.games;
   const items = games.map((g) => `
@@ -280,7 +293,7 @@ function gamesPage(lang) {
       </div>`;
   const jsonLd = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: games.map((g, i) => ({
     "@type": "ListItem", position: i + 1, url: `${site.domains[lang]}/games/${g.slug}/`, name: gameName(g, lang) })) };
-  return layout({ lang, path: "/games/", title: gs.title, description: gs.meta, body, active: "projects", jsonLd });
+  return layout({ lang, path: "/games/", title: gs.title, description: gs.meta, body, active: "projects", jsonLd, scripts: utmScript });
 }
 
 function gamePage(g, lang) {
@@ -318,7 +331,7 @@ function gamePage(g, lang) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     screenshot: Array.from({ length: g.shots }, (_, i) => site.domains[lang] + shotSrc(g, lang, i + 1)),
     author: { "@type": "Person", name: site.name, url: site.domains[lang] + "/" } };
-  return layout({ lang, path: `/games/${g.slug}/`, title: L(g.title, lang), description: L(g.summary, lang), body, active: "projects", jsonLd, ogImage: g.cover });
+  return layout({ lang, path: `/games/${g.slug}/`, title: L(g.title, lang), description: L(g.summary, lang), body, active: "projects", jsonLd, ogImage: g.cover, scripts: utmScript });
 }
 
 function talksPage(lang) {

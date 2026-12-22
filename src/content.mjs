@@ -94,7 +94,7 @@ export const games = [
                "Gra dla dzieci w wieku 2–7 lat o tym, skąd wiemy to, co wiemy: komu warto wierzyć?"),
     summary: t("Something is hidden in a chest, and the animals disagree about what. A game that teaches small children whom to believe: who looked, who slept, who only heard it from someone.",
                "W skrzyni coś się chowa, a zwierzątka nie zgadzają się, co. Gra, która uczy małe dzieci, komu wierzyć: kto zajrzał, kto spał, a kto tylko coś usłyszał."),
-    web: "https://marcinmoskala.com/kto-zajrzal/", ios: null, android: null,
+    web: "https://marcinmoskala.com/kto-zajrzal/", ios: "https://apps.apple.com/app/who-peeked-kids-logic-game/id6845455968", android: null,
     idea: t(
       [`Something is hidden in a chest in the meadow. The Bear says it is a ball. The Fox says it is a duck. But the Bear was asleep! Who really looked, and whom is it wise to believe?`,
        `The child watches a short scene, listens to the animals and chooses whom to believe. Then the chest opens, and a calm narrator explains why one animal knew and another was only guessing. It is a first, playful lesson in critical thinking.`],
