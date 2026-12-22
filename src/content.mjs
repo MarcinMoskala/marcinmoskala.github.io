@@ -61,8 +61,8 @@ export const games = [
     title: t("Bystrzak: learning game for kids (numbers, letters, animals)", "Bystrzak: gra edukacyjna dla dzieci (liczby, litery, zwierzątka)"),
     tagline: t("A calm learning game for children aged 2–7: numbers, letters, animals and first words.",
                "Spokojna gra dla dzieci w wieku 2–7 lat: liczby, litery, zwierzątka i pierwsze słowa."),
-    summary: t("Bystrzak teaches small children numbers, letters, animals and first words. A little star speaks every instruction, so no reading is needed. No ads, accounts or time limits.",
-               "Bystrzak uczy małe dzieci liczb, liter, zwierzątek i pierwszych słów. Mała gwiazdka czyta każde polecenie, więc nie trzeba umieć czytać. Bez reklam, kont i limitu czasu."),
+    summary: t("Bystrzak teaches small children numbers, letters, animals and first words. A little star speaks every instruction, so no reading is needed. No ads, accounts or countdown timers.",
+               "Bystrzak uczy małe dzieci liczb, liter, zwierzątek i pierwszych słów. Mała gwiazdka czyta każde polecenie, więc nie trzeba umieć czytać. Bez reklam, kont i odliczania czasu."),
     web: "https://marcinmoskala.com/bystrzak/", ios: null, android: null,
     idea: t(
       [`Bystrzak is a learning game for young children who cannot read yet. A little star says what to look for, in a warm, unhurried voice, and the child taps the right tile. Every instruction is spoken aloud, in Polish or in English.`,
@@ -78,10 +78,10 @@ export const games = [
        `<b>4–5 lat:</b> liczby od −10 do 20, duże i małe litery, pierwsza litera słowa, pisanie prostych słów.`,
        `<b>6–7 lat:</b> dodawanie i mnożenie do 10, z kropkami, które pokazują, co znaczy działanie.`]),
     facts: t(
-      [`No ads, purchases, accounts, leaderboards or time limits. Works offline.`,
+      [`No ads, purchases, accounts, leaderboards or countdown timers. Parents can set a play-time limit. Works offline.`,
        `Each child has a profile (name, picture, age range, language) and their own progress, kept on the device.`,
        `Only anonymous statistics are sent, nothing about the child. A parents' corner, behind a parental gate, lets you tell me what to improve. See the <a href="/privacy-policy/">privacy policy</a>.`],
-      [`Bez reklam, zakupów, kont, rankingów i limitu czasu. Działa bez internetu.`,
+      [`Bez reklam, zakupów, kont, rankingów i odliczania czasu. Rodzic może ustawić limit czasu gry. Działa bez internetu.`,
        `Każde dziecko ma profil (imię, obrazek, przedział wieku, język) i własny postęp, zapisany na urządzeniu.`,
        `Wysyłane są tylko anonimowe statystyki, nic o dziecku. W kąciku dla rodziców, za blokadą rodzicielską, możesz napisać, co ulepszyć. Zobacz <a href="/privacy-policy/">politykę prywatności</a>.`]),
     shotAlts: t(["Choosing a challenge", "Meeting a new thing", "A question with tiles to tap", "Writing a word"],
@@ -115,10 +115,10 @@ export const games = [
     facts: t(
       [`44 kinds of puzzles, from the simplest to rumours, swaps, two chests and little fibs. Good answers unlock the next levels.`,
        `Spoken aloud in English or Polish, each animal with its own voice. No reading needed.`,
-       `No ads, purchases, accounts or time limits. Works offline. Only anonymous statistics are sent, never names. See the <a href="/privacy-policy/">privacy policy</a>.`],
+       `No ads, purchases, accounts or countdown timers. Parents can set a play-time limit. Works offline. Only anonymous statistics are sent, never names. See the <a href="/privacy-policy/">privacy policy</a>.`],
       [`44 rodzaje zagadek, od najprostszych po plotki, zamiany, dwie skrzynie i drobne kłamstewka. Dobre odpowiedzi otwierają kolejne poziomy.`,
        `Wszystko nagrane po polsku albo po angielsku, każde zwierzątko ma własny głos. Bez czytania.`,
-       `Bez reklam, zakupów, kont i limitu czasu. Działa bez internetu. Wysyłane są tylko anonimowe statystyki, bez imion. Zobacz <a href="/privacy-policy/">politykę prywatności</a>.`]),
+       `Bez reklam, zakupów, kont i odliczania czasu. Rodzic może ustawić limit czasu gry. Działa bez internetu. Wysyłane są tylko anonimowe statystyki, bez imion. Zobacz <a href="/privacy-policy/">politykę prywatności</a>.`]),
     shotAlts: t(["Whom do you believe?", "Peeking into the chest", "A swap puzzle", "A night scene"],
                 ["Komu uwierzyć?", "Zaglądanie do skrzyni", "Zagadka z podmianką", "Scena nocna"]) },
 
@@ -150,10 +150,10 @@ export const games = [
     facts: t(
       [`A friendly narrator says everything aloud, in English or Polish. No reading needed.`,
        `Every child has their own garden: a profile with a name and a favourite piece, with separate progress.`,
-       `No ads, purchases, accounts or time limits. Works offline. The game sends nothing anywhere.`],
+       `No ads, purchases, accounts or countdown timers. Works offline. The game sends nothing anywhere.`],
       [`Przyjazna lektorka mówi wszystko na głos, po polsku albo po angielsku. Bez czytania.`,
        `Każde dziecko ma własny ogród: profil z imieniem i ulubioną bierką oraz osobny postęp.`,
-       `Bez reklam, zakupów, kont i limitu czasu. Działa bez internetu. Gra niczego nigdzie nie wysyła.`]),
+       `Bez reklam, zakupów, kont i odliczania czasu. Działa bez internetu. Gra niczego nigdzie nie wysyła.`]),
     shotAlts: t(["The queen's trip: the dots show where she can go", "One color only: the bishop walks the diagonals to a flower", "Hopping through the meadow: the knight jumps to a flower", "Double attack: one jump of the knight attacks the king and the rook"],
                 ["Wyprawa hetmana: kropki pokazują, dokąd może iść", "Goniec chodzi po przekątnych do kwiatka", "Skoki przez łąkę: skoczek skacze do kwiatka", "Podwójny atak: jeden skok skoczka atakuje króla i wieżę"]) },
 
