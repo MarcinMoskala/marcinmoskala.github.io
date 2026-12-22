@@ -450,7 +450,7 @@ ${PAGES(lang).map((p) => `  <url><loc>${site.domains[lang]}${p}</loc></url>`).jo
   write(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.domains[lang]}/sitemap.xml\n`);
   if (lang === "pl") {
     for (const f of ["style.css", "talks.js", "favicon.svg", ".nojekyll"]) cpSync(f, join(out, f));
-    for (const d of ["static/img/books", "static/img/games", "static/img/projects", "static/video"]) cpSync(d, join(out, d), { recursive: true });
+    for (const d of ["static/img/books", "static/img/games", "static/img/projects", "static/video", "static/press"]) cpSync(d, join(out, d), { recursive: true });
     cpSync("static/img/portrait.jpg", join(out, "static/img/portrait.jpg"));
     write(join(out, "CNAME"), "marcinmoskala.pl\n");
   }
