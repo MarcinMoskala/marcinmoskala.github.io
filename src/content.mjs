@@ -150,10 +150,10 @@ export const games = [
     facts: t(
       [`A friendly narrator says everything aloud, in English or Polish. No reading needed.`,
        `Every child has their own garden: a profile with a name and a favourite piece, with separate progress.`,
-       `No ads, purchases, accounts or countdown timers. Works offline. The game sends nothing anywhere.`],
+       `No ads, purchases, accounts or countdown timers. Works offline once installed. The browser version only counts visits, anonymously, and sends nothing about the child. See the <a href="/privacy-policy/#en-szachowy-ogrod">privacy policy</a>.`],
       [`Przyjazna lektorka mówi wszystko na głos, po polsku albo po angielsku. Bez czytania.`,
        `Każde dziecko ma własny ogród: profil z imieniem i ulubioną bierką oraz osobny postęp.`,
-       `Bez reklam, zakupów, kont i odliczania czasu. Działa bez internetu. Gra niczego nigdzie nie wysyła.`]),
+       `Bez reklam, zakupów, kont i odliczania czasu. Po zainstalowaniu działa bez internetu. Wersja w przeglądarce tylko anonimowo liczy wejścia i nie wysyła niczego o dziecku. Zobacz <a href="/privacy-policy/#szachowy-ogrod">politykę prywatności</a>.`]),
     shotAlts: t(["The queen's trip: the dots show where she can go", "One color only: the bishop walks the diagonals to a flower", "Hopping through the meadow: the knight jumps to a flower", "Double attack: one jump of the knight attacks the king and the rook"],
                 ["Wyprawa hetmana: kropki pokazują, dokąd może iść", "Goniec chodzi po przekątnych do kwiatka", "Skoki przez łąkę: skoczek skacze do kwiatka", "Podwójny atak: jeden skok skoczka atakuje króla i wieżę"]) },
 
