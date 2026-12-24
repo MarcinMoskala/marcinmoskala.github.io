@@ -63,7 +63,7 @@ export const games = [
                "Spokojna gra dla dzieci w wieku 2–7 lat: liczby, litery, zwierzątka i pierwsze słowa."),
     summary: t("Bystrzak teaches small children numbers, letters, animals and first words. A little star speaks every instruction, so no reading is needed. No ads, accounts or countdown timers.",
                "Bystrzak uczy małe dzieci liczb, liter, zwierzątek i pierwszych słów. Mała gwiazdka czyta każde polecenie, więc nie trzeba umieć czytać. Bez reklam, kont i odliczania czasu."),
-    web: "https://marcinmoskala.com/bystrzak/", ios: null, android: null,
+    web: "https://marcinmoskala.com/bystrzak/", ios: null, android: "https://play.google.com/store/apps/details?id=com.marcinmoskala.bystrzak",
     idea: t(
       [`Bystrzak is a learning game for young children who cannot read yet. A little star says what to look for, in a warm, unhurried voice, and the child taps the right tile. Every instruction is spoken aloud, in Polish or in English.`,
        `The game follows the child. It tracks every item separately, mixes new things with review and keeps the difficulty near 80% correct answers. After a mistake the voice says what was tapped and asks again; after another one, a hint appears. Things not practised for a while come back.`],
@@ -94,7 +94,7 @@ export const games = [
                "Gra dla dzieci w wieku 2–7 lat o tym, skąd wiemy to, co wiemy: komu warto wierzyć?"),
     summary: t("Something is hidden in a chest, and the animals disagree about what. A game that teaches small children whom to believe: who looked, who slept, who only heard it from someone.",
                "W skrzyni coś się chowa, a zwierzątka nie zgadzają się, co. Gra, która uczy małe dzieci, komu wierzyć: kto zajrzał, kto spał, a kto tylko coś usłyszał."),
-    web: "https://marcinmoskala.com/kto-zajrzal/", ios: "https://apps.apple.com/app/who-peeked-kids-logic-game/id6845455968", android: null,
+    web: "https://marcinmoskala.com/kto-zajrzal/", ios: "https://apps.apple.com/app/who-peeked-kids-logic-game/id6845455968", android: "https://play.google.com/store/apps/details?id=com.marcinmoskala.ktozajrzal",
     idea: t(
       [`Something is hidden in a chest in the meadow. The Bear says it is a ball. The Fox says it is a duck. But the Bear was asleep! Who really looked, and whom is it wise to believe?`,
        `The child watches a short scene, listens to the animals and chooses whom to believe. Then the chest opens, and a calm narrator explains why one animal knew and another was only guessing. It is a first, playful lesson in critical thinking.`],
