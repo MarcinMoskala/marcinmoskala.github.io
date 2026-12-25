@@ -129,7 +129,7 @@ export const games = [
                "Pierwsza gra w szachy dla dzieci w wieku 3–4 lat, stworzona do wspólnej zabawy rodzica z dzieckiem."),
     summary: t("A little garden, a few chess pieces and a flower at the end of every path. Children learn how the pieces look and move, without reading.",
                "Mały ogród, kilka bierek i kwiatek na końcu każdej ścieżki. Dzieci uczą się, jak wyglądają i jak chodzą bierki, bez czytania."),
-    web: "https://marcinmoskala.com/szachowy-ogrod/", ios: null, android: null,
+    web: "https://marcinmoskala.com/szachowy-ogrod/", ios: null, android: "https://play.google.com/store/apps/details?id=com.marcinmoskala.chessgarden",
     idea: t(
       [`A little garden, a few chess pieces and a flower waiting at the end of the path. Chess Garden is a first chess game for children aged 3 to 4, made for a parent and a child to play together.`,
        `The child meets the rook, bishop, king, queen, knight and pawn by their shapes, then learns how each of them moves: first by watching, then by trying. Every move ends at a flower, so every success is a small celebration.`],
