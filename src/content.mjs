@@ -248,7 +248,7 @@ export const projects = {
         { name: "Coroutines Bug Hunter", url: "https://game.kt.academy/?game=coroutines-bug-hunter" },
         { name: "Compose Bug Hunter", url: "https://game.kt.academy/?game=compose-bug-hunter" },
       ] },
-    { id: "kids-games", name: t("Games for kids", "Gry dla dzieci"), meta: t("free, in the browser", "za darmo, w przeglądarce"),
+    { id: "kids-games", name: t("Games for kids", "Gry dla dzieci"), meta: t("free, in the browser and on Android", "za darmo, w przeglądarce i na Androidzie"),
       desc: t("Calm games for young children, with no ads: Bystrzak teaches numbers, letters and words, Kto zajrzał? whom to believe, and Szachowy Ogród the first steps in chess.",
               "Spokojne gry dla małych dzieci, bez reklam: Bystrzak uczy liczb, liter i słów, Kto zajrzał? tego, komu wierzyć, a Szachowy Ogród pierwszych kroków w szachach."),
       shots: [
@@ -257,7 +257,7 @@ export const projects = {
         { name: t("Chess Garden", "Szachowy Ogród"), url: "/games/szachowy-ogrod/", image: "/static/img/projects/games/szachowy-ogrod.jpg" },
       ],
       links: [{ name: t("All games", "Wszystkie gry"), url: "/games/" }] },
-    { id: "polytopia-trainer", name: "Polytopia Trainer", url: "/games/polytopia-trainer/", image: "/static/img/projects/polytopia-trainer.jpg", meta: t("free, in the browser", "za darmo, w przeglądarce"),
+    { id: "polytopia-trainer", name: "Polytopia Trainer", url: "/games/polytopia-trainer/", image: "/static/img/projects/polytopia-trainer.jpg", meta: t("free, in the browser and on iPhone", "za darmo, w przeglądarce i na iPhonie"),
       desc: t("Levels that train the tactics of the strategy game The Battle of Polytopia. An unofficial fan project, published with the permission of Midjiwan AB.",
               "Poziomy, które ćwiczą taktykę gry strategicznej The Battle of Polytopia. Nieoficjalny projekt fanowski, opublikowany za zgodą Midjiwan AB.") },
     { id: "cheat-sheets", name: "Kotlin Cheat Sheets", url: "https://cheat-sheet.kt.academy", image: "/static/img/projects/cheatsheets.jpg", meta: t("free PDFs", "darmowe PDF-y"),
