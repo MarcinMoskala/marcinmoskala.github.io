@@ -33,6 +33,9 @@ Decisions Marcin has made about the site. Follow them, and add new ones here as 
 - **Pictures.** Card images are 800×500 JPGs (16:10), screenshots in `shots` are 640×400.
   Use real screenshots of the project, cropped so no button or bar is cut in half.
 
+- Raróg (the publishing house, wydawnictworarog.pl) and the online version of “Myślenie krytyczne
+  w praktyce” (`/czytaj/myslenie-krytyczne` there) each have their own card.
+
 ### Games for kids
 
 - One card, “Games for kids” / “Gry dla dzieci”, for Bystrzak, Kto zajrzał? and Szachowy Ogród,
