@@ -34,8 +34,11 @@ const articles = existsSync("articles")
       return { ...meta, slug: f.replace(/\.md$/, ""), body: m[2] };
     }).sort((a, b) => b.date.localeCompare(a.date))
   : [];
+// false: articles are unlisted. They open under their own address, but there is no Blog tab, no list
+// (/blog/ goes to the home page), no sitemap entry, and search engines are asked not to index them.
+const BLOG_LISTED = false;
 const articlesIn = (lang) => articles.filter((a) => a.lang === lang);
-const PAGES = (lang) => ["/", "/projects/", "/games/", ...games.map((g) => `/games/${g.slug}/`), "/talks/", ...(articlesIn(lang).length ? ["/blog/", ...articlesIn(lang).map((a) => `/blog/${a.slug}/`)] : []), "/conf/"];
+const PAGES = (lang) => ["/", "/projects/", "/games/", ...games.map((g) => `/games/${g.slug}/`), "/talks/", ...(BLOG_LISTED && articlesIn(lang).length ? ["/blog/", ...articlesIn(lang).map((a) => `/blog/${a.slug}/`)] : []), "/conf/"];
 
 // ---------- helpers ----------
 const esc = (s = "") => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -142,7 +145,7 @@ function layout({ lang, path, altPath = path, title, description, body, active, 
   const other = s.otherLang;
   const url = site.domains[lang] + path;
   const fullTitle = title ? `${title} — ${site.name}` : site.name;
-  const nav = ["about", "projects", "talks", ...(articlesIn(lang).length ? ["blog"] : [])].map((k) => {
+  const nav = ["about", "projects", "talks", ...(BLOG_LISTED && articlesIn(lang).length ? ["blog"] : [])].map((k) => {
     const href = k === "about" ? "/" : `/${k}/`;
     return `<a href="${href}"${active === k ? ` aria-current="page"` : ""}>${s.nav[k]}</a>`;
   }).join("");
@@ -377,8 +380,8 @@ function blogPage(lang) {
 
 function articlePage(a, lang) {
   const s = strings[lang];
-  const body = `
-      <p class="crumb"><a href="/blog/">${esc(s.blogBack)}</a></p>
+  const body = `${BLOG_LISTED ? `
+      <p class="crumb"><a href="/blog/">${esc(s.blogBack)}</a></p>` : ""}
       <h1>${esc(a.title)}</h1>
       <p class="subtitle"><time datetime="${a.date}">${esc(new Date(a.date + "T00:00:00Z").toLocaleDateString(s.locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}</time></p>
       <div class="prose article">
@@ -387,7 +390,7 @@ function articlePage(a, lang) {
   const jsonLd = { "@context": "https://schema.org", "@type": "BlogPosting", headline: a.title, description: a.description,
     datePublished: a.date, inLanguage: a.lang, url: site.domains[lang] + `/blog/${a.slug}/`,
     author: { "@type": "Person", name: site.name, url: site.domains[lang] + "/" } };
-  return layout({ lang, path: `/blog/${a.slug}/`, altPath: "/", title: a.title, description: a.description, body, active: "blog", jsonLd, ogType: "article" });
+  return layout({ lang, path: `/blog/${a.slug}/`, altPath: "/", title: a.title, description: a.description, body, active: "blog", jsonLd, ogType: "article", noindex: !BLOG_LISTED });
 }
 
 function confPage(lang) {
@@ -437,7 +440,7 @@ for (const lang of ["en", "pl"]) {
   for (const g of games) write(join(out, `games/${g.slug}/index.html`), gamePage(g, lang));
   write(join(out, "talks/index.html"), talksPage(lang));
   if (articlesIn(lang).length) {
-    write(join(out, "blog/index.html"), blogPage(lang));
+    write(join(out, "blog/index.html"), BLOG_LISTED ? blogPage(lang) : redirectPage("/"));
     for (const a of articlesIn(lang)) write(join(out, `blog/${a.slug}/index.html`), articlePage(a, lang));
   }
   write(join(out, "conf/index.html"), confPage(lang));

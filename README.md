@@ -70,6 +70,9 @@ Decisions Marcin has made about the site. Follow them, and add new ones here as 
 
 ### Blog (`/blog/`)
 
+- **For now all articles are unlisted** (`BLOG_LISTED = false` in `build.mjs`): available only with
+  a link. No Blog tab, no list (`/blog/` goes to the home page), nothing in the sitemap, `noindex`
+  on every article. The rules below on the tab and the list apply once this is `true` again.
 - A “Blog” tab in the menu with a list of articles (newest first); each article has its own page
   `/blog/<slug>/`. Articles are Markdown files in `articles/` (front matter: `title`, `date`,
   `lang`, `description`), so they live on GitHub and need no code change.
