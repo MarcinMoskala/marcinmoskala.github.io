@@ -8,6 +8,10 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 [ -f "$ROOT/_pl/index.html" ] || { echo "No _pl/ build. Run: node build.mjs"; exit 1; }
+# An out-of-date checkout would overwrite the live site with an older version.
+git -C "$ROOT" fetch --quiet origin master
+[ "$(git -C "$ROOT" rev-parse HEAD)" = "$(git -C "$ROOT" rev-parse origin/master)" ] || {
+  echo "HEAD is not origin/master. Pull, rebuild and push master first."; exit 1; }
 git clone --quiet --depth 1 "https://github.com/$REPO.git" "$TMP/site"
 find "$TMP/site" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -R "$ROOT/_pl/." "$TMP/site/"
